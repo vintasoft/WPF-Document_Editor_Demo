@@ -1,0 +1,43 @@
+﻿<Window x:Class="WpfDocumentEditorDemo.DocumentVisualEditorSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDocumentEditorDemo" 
+        xmlns:customControls="clr-namespace:WpfDemosCommonCode.CustomControls"
+        mc:Ignorable="d" 
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"   
+        Title="Document Visual Editor Settings" Height="196" Width="460">
+    <Grid Margin="3">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Text selection color</Label>
+        <customControls:ColorPanelControl x:Name="textSelectionColorPanelControl" Grid.Row="0" Grid.Column="1"/>
+
+        <Label Grid.Row="1" Grid.Column="0">Background color</Label>
+        <customControls:ColorPanelControl x:Name="backgroundColorPanelControl" Grid.Row="1" Grid.Column="1"/>
+
+        <Label Grid.Row="2" Grid.Column="0">Default units</Label>
+        <ComboBox Name="defaultUnitsComboBox" Grid.Row="2" Grid.Column="1" Height="23"/>
+
+        <CheckBox Name="showInvisibleTableBordersCheckBox" Grid.Row="3" Grid.Column="1" Height="23" VerticalContentAlignment="Center">Show Invisible Table Borders</CheckBox>
+
+        <CheckBox Name="asyncModeCheckBox" Grid.Row="4" Grid.Column="1" Height="23" VerticalContentAlignment="Center">Async Mode</CheckBox>
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="buttonOk" IsDefault="True" Width="75" Height="23" Click="buttonOk_Click">OK</Button>
+            <Button Name="buttonCancel" IsCancel="True" Width="75" Height="23" Margin="3,0,0,0">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>

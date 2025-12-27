@@ -1,0 +1,38 @@
+﻿<Window x:Class="WpfDocumentEditorDemo.BookmarksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDocumentEditorDemo"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"    
+        Title="Bookmarks" Height="346" Width="420">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="75" />
+            <Setter Property="Height" Value="23"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBox Name="bookmarkNameTextBox" Grid.Row="0" Grid.Column="0" Height="23"/>
+        <ListBox Name="bookmarksListBox" Grid.Row="1" Grid.Column="0" Grid.RowSpan="3" Margin="3"/>
+
+        <Button Name="buttonGoTo" Grid.Row="0" Grid.Column="1" Click="buttonGoTo_Click">Go To</Button>
+        <Button Name="buttonAdd" Grid.Row="1" Grid.Column="1">Add</Button>
+        <Button Name="buttonRemove" Grid.Row="2" Grid.Column="1">Remove</Button>
+        <Button Name="buttonClose" Click="buttonClose_Click" Grid.Row="4" Grid.Column="1">Close</Button>
+    </Grid>
+</Window>

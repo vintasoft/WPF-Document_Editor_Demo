@@ -1,0 +1,172 @@
+﻿<Window x:Class="WpfDocumentEditorDemo.ParagraphPropertiesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDocumentEditorDemo"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"   
+        Title="Paragraph Properties" Height="488" Width="358">
+    <Window.Resources>
+        <Style x:Key="BaseStyle" TargetType="FrameworkElement">
+            <Setter Property="Height" Value="23"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource BaseStyle}"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource BaseStyle}"/>
+        <Style x:Key="LabelBaseStyle" TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Label" BasedOn="{StaticResource LabelBaseStyle}"/>
+        <Style x:Key="FirstColumnLabelStyle" TargetType="Label" BasedOn="{StaticResource LabelBaseStyle}">
+            <Setter Property="Width" Value="120"/>
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="Width" Value="75"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="3">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0">
+            <TabItem Header="Common">
+                <StackPanel Orientation="Vertical">
+                    <GroupBox Header="General">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">Alignment</Label>
+                            <ComboBox Name="alignmentComboBox" Grid.Row="0" Grid.Column="1"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Indentation">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">Left</Label>
+                            <TextBox Name="indentationLeftTextBox" Grid.Row="0" Grid.Column="1"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">Right</Label>
+                            <TextBox Name="indentationRightTextBox" Grid.Row="1" Grid.Column="1"/>
+
+                            <ComboBox Name="specialIndentationComboBox" Grid.Row="2" Grid.Column="0" Margin="3,0" SelectionChanged="specialIndentationComboBox_SelectionChanged">
+                                <TextBlock>None</TextBlock>
+                                <TextBlock>First Line</TextBlock>
+                                <TextBlock>Hanging</TextBlock>
+                            </ComboBox>
+                            <TextBox Name="specialIndentationTextBox" Grid.Row="2" Grid.Column="1"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Spacing">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">Before</Label>
+                            <CheckBox Name="spacingBeforeAutoCheckBox" Grid.Row="0" Grid.Column="1" Checked="spacingBeforeAutoCheckBox_CheckedChanged" Unchecked="spacingBeforeAutoCheckBox_CheckedChanged">Auto</CheckBox>
+                            <TextBox Name="spacingBeforeTextBox" Grid.Row="0" Grid.Column="2" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">After</Label>
+                            <CheckBox Name="spacingAfterAutoCheckBox" Grid.Row="1" Grid.Column="1" Checked="spacingAfterAutoCheckBox_CheckedChanged" Unchecked="spacingAfterAutoCheckBox_CheckedChanged">Auto</CheckBox>
+                            <TextBox Name="spacingAfterTextBox" Grid.Row="1" Grid.Column="2" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Style="{StaticResource FirstColumnLabelStyle}">Line Spacing</Label>
+                            <ComboBox Name="lineSpacingTypeComboBox" Grid.Row="2" Grid.Column="1" Margin="3,0" SelectionChanged="lineSpacingTypeComboBox_SelectionChanged"/>
+                            <TextBox Name="lineSpacingTextBox" Grid.Row="2" Grid.Column="2" />
+
+                            <CheckBox Name="contextualSpacingCheckBox" Grid.Row="3" Grid.ColumnSpan="3">Dont't add space between paragraphs of the same style</CheckBox>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Pagination">
+                        <StackPanel Orientation="Vertical">
+                            <CheckBox Name="windowControlCheckBox">Widow Control</CheckBox>
+                            <CheckBox Name="keepNextCheckBox">Keep Next</CheckBox>
+                            <CheckBox Name="keepLinesCheckBox">Keep Lines</CheckBox>
+                            <CheckBox Name="pageBreakBeforeCheckBox">Page Break Before</CheckBox>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Numeration">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ComboBox Name="numberingComboBox" Grid.Row="0" Grid.ColumnSpan="2" Margin="3,0" SelectionChanged="numberingComboBox_SelectionChanged"/>
+
+                    <Label Grid.Row="1" Grid.Column="0">Level 0:</Label>
+                    <Label Name="numberingLevel0label" Grid.Row="1" Grid.Column="1">Level 0</Label>
+
+                    <Label Grid.Row="2" Grid.Column="0">Level 1:</Label>
+                    <Label Name="numberingLevel1label" Grid.Row="2" Grid.Column="1">Level 1</Label>
+
+                    <Label Grid.Row="3" Grid.Column="0">Level 2:</Label>
+                    <Label Name="numberingLevel2label" Grid.Row="3" Grid.Column="1">Level 2</Label>
+
+                    <Label Grid.Row="4" Grid.Column="0">Level 3:</Label>
+                    <Label Name="numberingLevel3label" Grid.Row="4" Grid.Column="1">Level 3</Label>
+
+                    <Label Grid.Row="5" Grid.Column="0">Level 4:</Label>
+                    <Label Name="numberingLevel4label" Grid.Row="5" Grid.Column="1">Level 4</Label>
+
+                    <Label Grid.Row="6" Grid.Column="0">Level 5:</Label>
+                    <Label Name="numberingLevel5label" Grid.Row="6" Grid.Column="1">Level 5</Label>
+
+                    <Label Grid.Row="7" Grid.Column="0">Level 6:</Label>
+                    <Label Name="numberingLevel6label" Grid.Row="7" Grid.Column="1">Level 6</Label>
+
+                    <Label Grid.Row="8" Grid.Column="0">Level 7:</Label>
+                    <Label Name="numberingLevel7label" Grid.Row="8" Grid.Column="1">Level 7</Label>
+
+                    <Label Grid.Row="9" Grid.Column="0">Level 8:</Label>
+                    <Label Name="numberingLevel8label" Grid.Row="9" Grid.Column="1">Level 8</Label>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0" HorizontalAlignment="Right">
+            <Button Name="buttonOk" IsDefault="True" Click="buttonOk_Click">OK</Button>
+            <Button Name="buttonCancel" IsCancel="True" Margin="3,0,0,0">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>

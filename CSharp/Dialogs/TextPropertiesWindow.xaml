@@ -1,0 +1,108 @@
+﻿<Window x:Class="WpfDocumentEditorDemo.TextPropertiesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDocumentEditorDemo" 
+        xmlns:customControls="clr-namespace:WpfDemosCommonCode.CustomControls"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"   
+        Title="Text Properties" Height="360" Width="332">
+    <Window.Resources>
+        <Style x:Key="BaseStyle" TargetType="FrameworkElement">
+            <Setter Property="Height" Value="23"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource BaseStyle}"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="Margin" Value="1,0"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="customControls:NumericUpDown" BasedOn="{StaticResource BaseStyle}"/>
+        <Style TargetType="customControls:ColorPanelControl" BasedOn="{StaticResource BaseStyle}"/>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="3">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Font</Label>
+        <ComboBox Name="fontNameComboBox" IsEditable="True" IsTextSearchEnabled="False" Grid.Row="0" Grid.Column="1"/>
+
+        <Label Grid.Row="1" Grid.Column="0">Font Style</Label>
+        <ComboBox Name="fontStyleComboBox" Grid.Row="1" Grid.Column="1">
+            <TextBlock>Regular</TextBlock>
+            <TextBlock>Italic</TextBlock>
+            <TextBlock>Bold</TextBlock>
+            <TextBlock>Bold Italic</TextBlock>
+        </ComboBox>
+
+        <Label Grid.Row="2" Grid.Column="0">Size (pt)</Label>
+        <ComboBox Name="fontSizeComboBox" IsEditable="True" IsTextSearchEnabled="False" Grid.Row="2" Grid.Column="1">
+            <TextBlock>8</TextBlock>
+            <TextBlock>9</TextBlock>
+            <TextBlock>10</TextBlock>
+            <TextBlock>11</TextBlock>
+            <TextBlock>12</TextBlock>
+            <TextBlock>14</TextBlock>
+            <TextBlock>16</TextBlock>
+            <TextBlock>18</TextBlock>
+            <TextBlock>20</TextBlock>
+            <TextBlock>22</TextBlock>
+            <TextBlock>24</TextBlock>
+            <TextBlock>26</TextBlock>
+            <TextBlock>28</TextBlock>
+            <TextBlock>36</TextBlock>
+            <TextBlock>48</TextBlock>
+            <TextBlock>72</TextBlock>
+        </ComboBox>
+
+        <Label Grid.Row="3" Grid.Column="0">Font Color</Label>
+        <customControls:ColorPanelControl x:Name="fontColorPanelControl" Grid.Row="3" Grid.Column="1" CanEditAlphaChannel="False"/>
+
+        <Label Grid.Row="4" Grid.Column="0">Underline Style</Label>
+        <ComboBox Name="underlineComboBox" Grid.Row="4" Grid.Column="1"/>
+
+        <Label Grid.Row="5" Grid.Column="0">Strikeout Type</Label>
+        <ComboBox Name="strikeoutTypeComboBox" Grid.Row="5" Grid.Column="1"/>
+
+        <Label Grid.Row="6" Grid.Column="0">Vertical Position</Label>
+        <ComboBox Name="verticalPositionComboBox" Grid.Row="6" Grid.Column="1"/>
+
+        <CheckBox Name="smallCapsCheckBox" Grid.Row="7" Grid.Column="0" Checked="smallCapsCheckBox_CheckedChanged" Unchecked="smallCapsCheckBox_CheckedChanged">Small Caps</CheckBox>
+        <CheckBox Name="allCapsCheckBox" Grid.Row="7" Grid.Column="1" Checked="allCapsCheckBox_CheckedChanged" Unchecked="allCapsCheckBox_CheckedChanged">All Caps</CheckBox>
+
+        <Label Grid.Row="8" Grid.Column="0">Scale</Label>
+        <customControls:NumericUpDown x:Name="scaleNumericUpDown" Grid.Row="8" Grid.Column="1" Minimum="10" Maximum="200"/>
+
+        <Label Grid.Row="9" Grid.Column="0">Spacing</Label>
+        <TextBox Name="spacingTextBox" Grid.Row="9" Grid.Column="1"/>
+
+        <Label Grid.Row="10" Grid.Column="0">Position</Label>
+        <TextBox Name="positionTextBox" Grid.Row="10" Grid.Column="1"/>
+
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+            <Button Name="buttonOK" IsDefault="True" Width="75" Height="23" Click="buttonOK_Click">OK</Button>
+            <Button Name="buttonCancel" IsCancel="True" Width="75" Height="23" Margin="3,0,0,0">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>

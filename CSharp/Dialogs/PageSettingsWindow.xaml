@@ -1,0 +1,97 @@
+﻿<Window x:Class="WpfDocumentEditorDemo.PageSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDocumentEditorDemo"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"   
+        Title="PageSettingsWindow" Height="380" Width="470">
+    <Window.Resources>
+        <Style x:Key="BaseStyle" TargetType="FrameworkElement">
+            <Setter Property="Height" Value="23"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource BaseStyle}" />
+        <Style TargetType="TextBox" BasedOn="{StaticResource BaseStyle}" />
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="75"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="3">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="4*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Section start</Label>
+        <ComboBox Name="sectionBreakComboBox" Grid.Row="0" Grid.Column="1"/>
+
+        <Label Grid.Row="1" Grid.Column="0">Page size</Label>
+        <ComboBox Name="pageSizeComboBox" Grid.Row="1" Grid.Column="1"/>
+
+        <Label Grid.Row="2" Grid.Column="0">Page orientation</Label>
+        <ComboBox Name="pageOrientationComboBox" Grid.Row="2" Grid.Column="1"/>
+
+        <Label Grid.Row="3" Grid.Column="0">Page margin</Label>
+        <Grid Grid.Row="3" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0">Left</Label>
+            <TextBox Name="pageMarginLeftTextBox" Grid.Row="0" Grid.Column="1" />
+
+            <Label Grid.Row="1" Grid.Column="0">Right</Label>
+            <TextBox Name="pageMarginRightTextBox" Grid.Row="1" Grid.Column="1" />
+
+            <Label Grid.Row="2" Grid.Column="0">Top</Label>
+            <TextBox Name="pageMarginTopTextBox" Grid.Row="2" Grid.Column="1" />
+
+            <Label Grid.Row="3" Grid.Column="0">Bottom</Label>
+            <TextBox Name="pageMarginBottomTextBox" Grid.Row="3" Grid.Column="1" />
+
+            <Label Grid.Row="4" Grid.Column="0">Header</Label>
+            <TextBox Name="pageMarginHeaderTextBox" Grid.Row="4" Grid.Column="1" />
+
+            <Label Grid.Row="5" Grid.Column="0">Footer</Label>
+            <TextBox Name="pageMarginFooterTextBox" Grid.Row="5" Grid.Column="1" />
+
+            <Label Grid.Row="6" Grid.Column="0">Gutter</Label>
+            <TextBox Name="pageMarginGutterTextBox" Grid.Row="6" Grid.Column="1" />
+        </Grid>
+
+        <CheckBox x:Name="useDifferentHeadlineForFirstPageCheckBox" Grid.Row="4" Grid.Column="1">Use different headline for first page</CheckBox>
+
+        <CheckBox Name="useDifferentHeadlineForOddAndEvenPagesCheckBox" Grid.Row="5" Grid.Column="1">Use different headline for odd and even pages</CheckBox>
+
+        <StackPanel Margin="0,6,0,0" Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="buttonOk" IsDefault="True" Click="buttonOk_Click">OK</Button>
+            <Button Name="buttonCancel" IsCancel="True" Margin="3,0,0,0">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>
